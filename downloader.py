@@ -11,7 +11,7 @@ class FileFormat(Enum):
 
 DOWNLOADER_PATH = os.path.dirname(os.path.abspath(__file__))
 
-PLAYLIST_LINK = "https://www.youtube.com/playlist?list=PLqlvBDGU1-MtvEC_mS1aJVz-HAZvHGSba"
+PLAYLIST_LINK = ""
 FILE_FORMAT = FileFormat.mp3_audio
 
 CACHE_PATH = os.path.join(DOWNLOADER_PATH, "entries.json")

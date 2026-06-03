@@ -60,7 +60,10 @@ class JsonData:
 
 
 base_ytdl_options = {
-    'outtmpl': '%(title)s.%(ext)s',
+    'outtmpl': os.path.join(
+        DOWNLOAD_PATH,
+        '%(title)s.%(ext)s'
+    ),
     'noplaylist': True,
     'nocheckcertificate': True,
     'ignoreerrors': True,

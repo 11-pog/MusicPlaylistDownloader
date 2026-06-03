@@ -1,8 +1,7 @@
 from enum import Enum
-from io import TextIOWrapper
-from typing import Dict, Optional
 
 import yt_dlp
+from yt_dlp.utils import DownloadError
 import os, json
 
 class FileFormat(Enum):
@@ -144,14 +143,19 @@ new_entries = {
     for video_id in new_ids
 }
 
-def progress_hook(data):
-    print(data['status'])
-    if data['status'] == 'finished':
-        pass
-
-
 for entry_id, entry in new_entries.items():
-    download_info = yt_downloader.extract_info(entry['url'], download=True)
+    try:
+        download_info = yt_downloader.extract_info(entry['url'], download=True)
+    except DownloadError as e:
+        print(f"Skipping {entry['url']} due to download error: {e}")
+        continue
+    except Exception as e:
+        print(f"Unexpected error for {entry['url']}: {e}")
+        continue
+    
+    if download_info is None:
+        print("Skipping.")
+        continue
     
     filename = os.path.basename(
         download_info['requested_downloads'][0]['filepath']
